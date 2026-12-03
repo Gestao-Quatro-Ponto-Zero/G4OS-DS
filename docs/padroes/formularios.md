@@ -48,7 +48,7 @@ Edição inline de um campo: `InlineEdit`. Grupo de alternância com ícones: `T
 
 ## Celular
 
-- `Select` e `DatePicker` abrem como **folha inferior** abaixo de 640 px (largura total, fundo escurecido, por cima da barra inferior, área segura do iPhone). `Combobox` e `MultiSelect` têm busca (o teclado sobe), então ficam ancorados ao campo com a largura da tela. `presentation="popover"` mantém o popover.
+- No desktop, `Select` abre a lista abaixo do campo (acima, se faltar espaço) e nunca cobre o campo. `Select` e `DatePicker` abrem como **folha inferior** abaixo de 640 px (largura total, fundo escurecido, por cima da barra inferior, área segura do iPhone). `Combobox` e `MultiSelect` têm busca (o teclado sobe), então ficam ancorados ao campo com a largura da tela. `presentation="popover"` mantém o popover.
 - Itens de lista com 44 px de altura mínima no toque.
 
 ## Envio
