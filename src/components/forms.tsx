@@ -310,6 +310,7 @@ export function Select({
         {sheet && <BaseSelect.Backdrop className={sheetBackdropClass} />}
         <BaseSelect.Positioner
           align={align}
+          alignItemWithTrigger={false}
           sideOffset={5}
           collisionPadding={12}
           className={cn("z-[100] select-none outline-none", sheet && sheetPositionerClass)}
