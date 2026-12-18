@@ -14,9 +14,18 @@ import { useIsomorphicLayoutEffect as useLayoutEffect } from "./layout-effect";
 type Rgba = [number, number, number, number];
 
 let ctx: CanvasRenderingContext2D | null = null;
+/*
+ * Uma matriz grande pede as mesmas poucas cores milhares de vezes (o fundo
+ * transparente dos ancestrais, os degraus da escala, --ds-ink). Ler cada uma
+ * no canvas uma vez só tira milhares de getImageData do carregamento.
+ */
+const seen = new Map<string, Rgba>();
+const SEEN_MAX = 512;
 /** Converte qualquer cor CSS resolvida (rgb, oklab, color(srgb …)) em RGBA 0–255 via canvas. */
 function toRgba(css: string): Rgba | null {
-  if (!css || css === "transparent") return [0, 0, 0, 0];
+  if (!css || css === "transparent" || css === "rgba(0, 0, 0, 0)") return [0, 0, 0, 0];
+  const known = seen.get(css);
+  if (known) return known;
   if (typeof document === "undefined") return null;
   ctx ??= document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   if (!ctx) return null;
@@ -25,7 +34,10 @@ function toRgba(css: string): Rgba | null {
   ctx.fillStyle = css;
   ctx.fillRect(0, 0, 1, 1);
   const d = ctx.getImageData(0, 0, 1, 1).data;
-  return [d[0], d[1], d[2], d[3] / 255];
+  const rgba: Rgba = [d[0], d[1], d[2], d[3] / 255];
+  if (seen.size >= SEEN_MAX) seen.clear();
+  seen.set(css, rgba);
+  return rgba;
 }
 
 const over = (top: Rgba, bottom: Rgba): Rgba => {
