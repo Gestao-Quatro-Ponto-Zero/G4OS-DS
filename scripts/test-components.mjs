@@ -31,7 +31,7 @@ function test(name, fn) {
 try {
   await build({
     stdin: {
-      contents: `export { ApprovalRequest, approvalRequestLabels } from "./src/components/ai-workspace"; export { PageHeading } from "./src/components/navigation"; export { Combobox } from "./src/components/forms"; export { Tabs, Breadcrumb } from "./src/components/navigation"; export { ListRow, RowList } from "./src/components/collections"; export { AgentOrb, getAgentOrbDesign } from "./src/components/agent-orb"; export { CodeBlock, DiffView } from "./src/components/code"; export { Menu } from "./src/components/overlays-extra"; export { formatDate, formatRelative } from "./src/lib/format"; export { readFileSync } from "node:fs";`,
+      contents: `export { densitiesOf, packGroups, quantileOf } from "./src/lib/chart-stats"; export { DensityChart, RidgelineChart, ViolinPlot, SwarmPlot } from "./src/components/charts-distribution"; export { ForecastChart, IntervalChart, TornadoChart, CandlestickChart, MarimekkoChart } from "./src/components/charts-estimates"; export { AnnotatedPlot } from "./src/components/charts-plot"; export { ApprovalRequest, approvalRequestLabels } from "./src/components/ai-workspace"; export { PageHeading } from "./src/components/navigation"; export { Combobox } from "./src/components/forms"; export { Tabs, Breadcrumb } from "./src/components/navigation"; export { ListRow, RowList } from "./src/components/collections"; export { AgentOrb, getAgentOrbDesign } from "./src/components/agent-orb"; export { CodeBlock, DiffView } from "./src/components/code"; export { Menu } from "./src/components/overlays-extra"; export { formatDate, formatRelative } from "./src/lib/format"; export { readFileSync } from "node:fs";`,
       resolveDir: root,
       loader: "ts",
     },
@@ -272,6 +272,71 @@ try {
     assert.match(html, /<mark[^>]*>7<\/mark>/);
     assert.match(html, /aria-label="removida"/);
     assert.match(renderToStaticMarkup(h(mod.DiffView, { diff: "nada mudou" })), /code-block/);
+  });
+
+  console.log("Gráficos de distribuição, estimativa e curvas");
+
+  const cellsOf = (html) => [...html.matchAll(/<tr>(.*?)<\/tr>/g)].map(([, r]) => [...r.matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map(([, c]) => c.replaceAll("\u00A0", " ")));
+  const table = (name, props) => cellsOf(renderToStaticMarkup(h(mod[name], { label: "Teste", ...props })));
+
+  test("densidade: área 1, sem cauda negativa em medida positiva, valores iguais não quebram", () => {
+    const { groups, from } = mod.densitiesOf([{ label: "a", values: [1, 2, 3, 4, 9, 2, 3] }, { label: "igual", values: [5, 5, 5] }, { label: "vazio", values: [] }]);
+    assert.equal(groups.length, 2);
+    assert.ok(from >= 0);
+    const { curve } = mod.densitiesOf([{ label: "b", values: [-4, -1, 0, 1, 3, 5] }]).groups[0];
+    const area = curve.slice(1).reduce((s, [x, y], i) => s + ((y + curve[i][1]) / 2) * (x - curve[i][0]), 0);
+    assert.ok(Math.abs(area - 1) < 0.03, `área ${area}`);
+    for (const g of groups) assert.ok(g.curve.flat().every(Number.isFinite));
+  });
+
+  test("enxame: nenhum ponto sobrepõe outro e todos cabem na linha", () => {
+    const places = [Array.from({ length: 60 }, (_, i) => 50 + Math.sin(i) * 30), [10, 10, 10]];
+    const { radius, offsets } = mod.packGroups(places, 40);
+    places.forEach((group, g) =>
+      group.forEach((x, i) => {
+        assert.ok(Math.abs(offsets[g][i]) + radius <= 40 + 1e-6);
+        for (let k = 0; k < i; k++) assert.ok(Math.hypot(x - group[k], offsets[g][i] - offsets[g][k]) >= radius * 2 - 1e-4);
+      }),
+    );
+  });
+
+  test("distribuição: tabela traz quartis de cada grupo e pula grupo vazio", () => {
+    const groups = [{ label: "Sul", values: [5, 1, 3, 2, 4] }, { label: "Vazio", values: [] }];
+    for (const name of ["DensityChart", "RidgelineChart", "ViolinPlot", "SwarmPlot"]) {
+      assert.deepEqual(table(name, { groups }), [["Grupo", "Itens", "Menor", "1º quartil", "Mediana", "3º quartil", "Maior"], ["Sul", "5", "1", "2", "3", "4", "5"]], name);
+      assert.equal(renderToStaticMarkup(h(mod[name], { label: "Teste", groups: [] })), "", name);
+    }
+  });
+
+  test("projeção: períodos com faixa são projeção; os outros, realizado", () => {
+    const rows = table("ForecastChart", { valueLabel: "Receita", bandLabels: ["80 %"], data: [{ label: "nov", value: 10 }, { label: "dez", value: 12, bands: [[11, 14]] }] });
+    assert.deepEqual(rows, [["Período", "Tipo", "Receita", "80 %"], ["nov", "Realizado", "10", "—"], ["dez", "Projeção", "12", "11 a 14"]]);
+  });
+
+  test("intervalo: diz quando a faixa cruza a referência", () => {
+    const rows = table("IntervalChart", { reference: { value: 0, label: "Sem efeito" }, rows: [{ label: "A", low: 1, value: 2, high: 3 }, { label: "B", low: -1, value: 1, high: 3 }] });
+    assert.deepEqual(rows.slice(1).map((r) => r[4]), ["A faixa não cruza", "A faixa cruza"]);
+  });
+
+  test("tornado: ordena pelo impacto, também quando os dois cenários ficam do mesmo lado", () => {
+    const rows = table("TornadoChart", { base: { value: 100, label: "Base" }, rows: [{ label: "Frete", low: 104, high: 96 }, { label: "Preço", low: 62, high: 138 }, { label: "Prazo", low: 110, high: 130 }] });
+    assert.deepEqual(rows.slice(1).map((r) => [r[0], r[3]]), [["Preço", "76"], ["Prazo", "30"], ["Frete", "8"]]);
+  });
+
+  test("velas: variação calculada e volume ausente vira travessão", () => {
+    const rows = table("CandlestickChart", { data: [{ label: "1", open: 100, high: 112, low: 99, close: 110, volume: 10 }, { label: "2", open: 110, high: 111, low: 98, close: 99 }] });
+    assert.deepEqual(rows.slice(1).map((r) => r.slice(5)), [["+10 %", "10"], ["−10 %", "—"]]);
+  });
+
+  test("Marimekko: parte do todo e da coluna; coluna zerada não aparece", () => {
+    const rows = table("MarimekkoChart", { series: ["X", "Y"], columns: [{ label: "A", values: [30, 30] }, { label: "B", values: [30, 10] }, { label: "C", values: [0, 0] }] });
+    assert.deepEqual(rows.slice(1), [["A", "60", "60 %", "30 (50 %)", "30 (50 %)"], ["B", "40", "40 %", "30 (75 %)", "10 (25 %)"]]);
+  });
+
+  test("curvas anotadas: função amostrada no eixo e pontos nomeados na tabela", () => {
+    const rows = table("AnnotatedPlot", { x: { label: "Q", min: 0, max: 10 }, y: { label: "P" }, curves: [{ key: "d", label: "Demanda", fn: (q) => 10 - q }], points: [{ x: 3, y: 7, label: "Equilíbrio" }] });
+    assert.deepEqual(rows.slice(0, 3), [["Item", "Q", "P"], ["Equilíbrio", "3", "7"], ["Demanda", "0", "10"]]);
+    assert.deepEqual(rows.at(-1), ["Demanda", "10", "0"]);
   });
 
   console.log("Formatação");

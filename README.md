@@ -217,6 +217,9 @@ Todos exportados por `@g4ai/ds` (ou por módulo: `@g4ai/ds/components/<arquivo>`
 | **Dashboard** | `dashboard` | `KpiCard`, `KpiGrid`, `Delta`, `ChartCard`, `GoalMeter`, `CompareStat`, `ActivityFeed`, `Leaderboard` |
 | **Gráficos** | `charts` | `AreaChart`, `LineChart`, `BarChart`, `Sparkline`, `BarList`, `DonutChart`, `FunnelChart`, `CalendarHeatmap`, `ProgressRing`, `ChartTooltip`, `ChartLegend`, `chartColor` |
 | **Gráficos avançados** | `charts-advanced` | `Treemap`, `WaterfallChart`, `ScatterChart`, `RadarChart`, `GaugeChart`, `BulletChart`, `SankeyChart`, `HeatmapMatrix`, `ComboChart`, `ProportionBar`, `GanttChart` |
+| **Distribuição** | `charts-distribution` | `DensityChart`, `RidgelineChart`, `ViolinPlot`, `SwarmPlot` |
+| **Incerteza e mercado** | `charts-estimates` | `ForecastChart`, `IntervalChart`, `TornadoChart`, `CandlestickChart`, `MarimekkoChart` |
+| **Curvas anotadas** | `charts-plot` | `AnnotatedPlot` |
 | **Mídia e conteúdo** | `media` | `Carousel`, `SlideDeck`, `Slide`, `SlideTitle`, `SlideBullets`, `SlideSplit`, `SlideStat`, `SlideQuote`, `SlideCanvas`, `ImageGallery`, `AspectFrame`, `FileCard`, `FileIcon`, `formatBytes` |
 | **Utilitários** | `lib/*` | `cn`, `formatCurrency`, `formatNumber`, `formatPercent`, `formatDelta`, `formatCompact`, `formatDate`, `formatRelative`, `normalize`, `plural`, `initials`, `usePortalContainer`, `tokens` |
 

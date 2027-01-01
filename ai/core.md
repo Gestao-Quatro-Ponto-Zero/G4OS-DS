@@ -103,7 +103,7 @@ Requisitos: React 18.2+ ou 19, Tailwind v4, `@base-ui/react`, `lucide-react` (`n
 ## Tokens em uma linha
 Fundos `page · surface · popover · soft · rail` · texto `ink · ink-soft · muted` · linhas `line · line-strong` · ação `primary / on-primary` · sobre forte `on-ink` · marca `navy · blue · clay · accent (só preenchimento) · accent-deep (texto) · accent-soft` · estados `ok · amber · rose · info` (+`-soft`) · dados `chart-1…6 · chart-grid`. Raios `rounded-lg` controle, `rounded-xl` card/popup, `rounded-2xl` modal. Tabela completa: `tokens.md`.
 
-## Módulos (530 componentes) → `components/<nome>.md`
+## Módulos (540 componentes) → `components/<nome>.md`
 - **primitives**: Base visual: Button, IconButton, Badge, Dot, Avatar, EntityMark, Card, Metric, StatGrid, Meter, Empty, Page, Section, Kbd, DsLink/setLinkComponent, tons.
 - **overlays**: Modal, ConfirmDialog, Drawer, Popover (Base UI).
 - **forms**: Formulário padrão: FieldBlock, FieldGrid, Select, Combobox, Checkbox, Switch, SearchInput, fieldClass.
@@ -174,6 +174,9 @@ Fundos `page · surface · popover · soft · rail` · texto `ink · ink-soft ·
 - **lib-scale**: Escalas de cor para dados de intensidade (mapa de calor, coorte, mapa por UF, pivô, horizon).
 - **charts-kit**: Peças compartilhadas pelos gráficos analíticos (coorte, mapa por UF, horizon, dispersão conectada, sankey, cascata): · ScaleLegend: legenda de escala em degraus ou contínua, com hover que destaca a faixa no gráfico · Cha
 - **charts-analytics**: Gráficos analíticos de série temporal: · ConnectedScatter: duas medidas ao longo do tempo (CAC × LTV, preço × volume).
+- **charts-distribution**: Distribuição a partir de valores brutos: DensityChart (curva), RidgelineChart (uma por período), ViolinPlot (forma por grupo), SwarmPlot (um ponto por item).
+- **charts-estimates**: Incerteza e mercado: ForecastChart (projeção com faixa), IntervalChart (margem de erro), TornadoChart (sensibilidade), CandlestickChart (velas), MarimekkoChart (tamanho × composição).
+- **charts-plot**: AnnotatedPlot: curvas contínuas anotadas (função ou pontos, escala log, áreas, referências, notas com seta).
 - **lib-geo-br**: Contornos das 27 unidades da federação, prontos para SVG.
 - **lib-geo-maps**: Mapas além das 27 UFs, carregados sob demanda (cada um vira um pedaço do bundle e só desce quando a tela pede): · loadWorldCountries(): os países do mundo (Equal Earth) e o recorte de cada continente · loadBrMunicipios(u
 - **lib-geo-merge**: Junta regiões de um mapa em grupos, sem as divisas internas: municípios em regiões de venda, UFs em "Sudeste", países em "Mercosul".

@@ -29741,6 +29741,720 @@
       "doc": "components/charts-analytics.md"
     },
     {
+      "name": "charts-distribution",
+      "file": "src/components/charts-distribution.tsx",
+      "summary": "Distribuição a partir de valores brutos: DensityChart (curva), RidgelineChart (uma por período), ViolinPlot (forma por grupo), SwarmPlot (um ponto por item).",
+      "exports": [
+        {
+          "name": "DensityChart",
+          "kind": "component",
+          "summary": "Curva de distribuição: onde os resultados se concentram e qual a amplitude.",
+          "props": [
+            {
+              "name": "groups",
+              "type": "DistributionGroup[]",
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": "Descrição do gráfico para leitor de tela."
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "format",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "num",
+              "description": "Formato dos valores no eixo, no tooltip e na tabela."
+            },
+            {
+              "name": "height",
+              "type": "number | undefined",
+              "required": false,
+              "default": "260",
+              "description": null
+            },
+            {
+              "name": "reference",
+              "type": "ChartReference | undefined",
+              "required": false,
+              "default": null,
+              "description": "Meta ou caso em análise, como linha dourada tracejada."
+            }
+          ],
+          "examplePage": "graficos-distribuicao"
+        },
+        {
+          "name": "DistributionGroup",
+          "kind": "type",
+          "summary": "Um grupo de valores brutos (um por item), sem resumo prévio.",
+          "definition": "{ label: string; values: number[] }"
+        },
+        {
+          "name": "RidgelineChart",
+          "kind": "component",
+          "summary": "Cristas: uma curva de distribuição por período ou grupo, empilhadas na mesma escala, para ver o centro andar e a forma abrir ou fechar.",
+          "props": [
+            {
+              "name": "groups",
+              "type": "DistributionGroup[]",
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": "Descrição do gráfico para leitor de tela."
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "format",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "num",
+              "description": "Formato dos valores no eixo, no tooltip e na tabela."
+            },
+            {
+              "name": "height",
+              "type": "number | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "highlight",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": "Nome do grupo em destaque; os outros ficam em cinza."
+            },
+            {
+              "name": "reference",
+              "type": "ChartReference | undefined",
+              "required": false,
+              "default": null,
+              "description": "Meta ou caso em análise, como linha dourada tracejada."
+            }
+          ],
+          "examplePage": "graficos-distribuicao"
+        },
+        {
+          "name": "SwarmPlot",
+          "kind": "component",
+          "summary": "Enxame: um ponto por item, no valor exato, sem sobrepor.",
+          "props": [
+            {
+              "name": "groups",
+              "type": "DistributionGroup[]",
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": "Descrição do gráfico para leitor de tela."
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "format",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "num",
+              "description": "Formato dos valores no eixo, no tooltip e na tabela."
+            },
+            {
+              "name": "height",
+              "type": "number | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "highlight",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": "Nome do grupo em destaque; os outros ficam em cinza."
+            },
+            {
+              "name": "reference",
+              "type": "ChartReference | undefined",
+              "required": false,
+              "default": null,
+              "description": "Meta ou caso em análise, como linha dourada tracejada."
+            }
+          ],
+          "examplePage": "graficos-distribuicao"
+        },
+        {
+          "name": "ViolinPlot",
+          "kind": "component",
+          "summary": "Violino: a forma da distribuição de cada grupo, com a mediana (ponto) e a metade central (barra).",
+          "props": [
+            {
+              "name": "groups",
+              "type": "DistributionGroup[]",
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": "Descrição do gráfico para leitor de tela."
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "format",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "num",
+              "description": "Formato dos valores no eixo, no tooltip e na tabela."
+            },
+            {
+              "name": "height",
+              "type": "number | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "highlight",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": "Nome do grupo em destaque; os outros ficam em cinza."
+            },
+            {
+              "name": "reference",
+              "type": "ChartReference | undefined",
+              "required": false,
+              "default": null,
+              "description": "Meta ou caso em análise, como linha dourada tracejada."
+            }
+          ],
+          "examplePage": "graficos-distribuicao"
+        }
+      ],
+      "doc": "components/charts-distribution.md"
+    },
+    {
+      "name": "charts-estimates",
+      "file": "src/components/charts-estimates.tsx",
+      "summary": "Incerteza e mercado: ForecastChart (projeção com faixa), IntervalChart (margem de erro), TornadoChart (sensibilidade), CandlestickChart (velas), MarimekkoChart (tamanho × composição).",
+      "exports": [
+        {
+          "name": "Candle",
+          "kind": "type",
+          "summary": null,
+          "definition": "{ label: string; open: number; high: number; low: number; close: number; volume?: number }"
+        },
+        {
+          "name": "CandlestickChart",
+          "kind": "component",
+          "summary": "Velas: abertura, máxima, mínima e fechamento por período (ação, câmbio, commodity, preço de insumo).",
+          "props": [
+            {
+              "name": "data",
+              "type": "Candle[]",
+              "required": true,
+              "default": null,
+              "description": "Períodos em ordem, de 2 a ~120."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": "Descrição do gráfico para leitor de tela."
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "format",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "(n) => formatNumber(n, 2)",
+              "description": null
+            },
+            {
+              "name": "formatAxis",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "format",
+              "description": null
+            },
+            {
+              "name": "formatVolume",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "formatCompact",
+              "description": null
+            },
+            {
+              "name": "height",
+              "type": "number | undefined",
+              "required": false,
+              "default": "300",
+              "description": null
+            },
+            {
+              "name": "volumeLabel",
+              "type": "string | undefined",
+              "required": false,
+              "default": "\"Volume\"",
+              "description": null
+            }
+          ],
+          "examplePage": "graficos-estimativas"
+        },
+        {
+          "name": "ForecastChart",
+          "kind": "component",
+          "summary": "Realizado em linha cheia e projeção tracejada, com uma ou duas faixas de incerteza que abrem com o tempo.",
+          "props": [
+            {
+              "name": "data",
+              "type": "ForecastPoint[]",
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": "Descrição do gráfico para leitor de tela."
+            },
+            {
+              "name": "bandLabels",
+              "type": "string[] | undefined",
+              "required": false,
+              "default": "[]",
+              "description": "Nome de cada faixa, da mais larga para a mais estreita (\"Faixa de 80 %\")."
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "format",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "num",
+              "description": null
+            },
+            {
+              "name": "formatAxis",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "format",
+              "description": "Formato compacto do eixo e dos valores no fim da linha."
+            },
+            {
+              "name": "height",
+              "type": "number | undefined",
+              "required": false,
+              "default": "280",
+              "description": null
+            },
+            {
+              "name": "reference",
+              "type": "ChartReference | undefined",
+              "required": false,
+              "default": null,
+              "description": "Meta: linha horizontal dourada."
+            },
+            {
+              "name": "valueLabel",
+              "type": "string | undefined",
+              "required": false,
+              "default": "\"Valor\"",
+              "description": "Nome da medida no tooltip e na tabela."
+            }
+          ],
+          "examplePage": "graficos-estimativas"
+        },
+        {
+          "name": "ForecastPoint",
+          "kind": "type",
+          "summary": null,
+          "definition": "{ label: string; value: number; bands?: [low: number, high: number][]; projected?: boolean; }"
+        },
+        {
+          "name": "IntervalChart",
+          "kind": "component",
+          "summary": "Estimativa com margem de erro por item (teste A/B, pesquisa, efeito de uma ação).",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": "Descrição do gráfico para leitor de tela."
+            },
+            {
+              "name": "rows",
+              "type": "IntervalRow[]",
+              "required": true,
+              "default": null,
+              "description": "Mínimo, estimativa e máximo de cada item."
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "format",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "num",
+              "description": null
+            },
+            {
+              "name": "height",
+              "type": "number | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "intervalLabel",
+              "type": "string | undefined",
+              "required": false,
+              "default": "\"Intervalo\"",
+              "description": "Nome da margem no tooltip (\"Intervalo de 95 %\")."
+            },
+            {
+              "name": "reference",
+              "type": "ChartReference | undefined",
+              "required": false,
+              "default": null,
+              "description": "Ponto de comparação: zero (\"Sem efeito\"), a média ou o grupo de controle."
+            },
+            {
+              "name": "valueLabel",
+              "type": "string | undefined",
+              "required": false,
+              "default": "\"Estimativa\"",
+              "description": null
+            }
+          ],
+          "examplePage": "graficos-estimativas"
+        },
+        {
+          "name": "IntervalRow",
+          "kind": "type",
+          "summary": null,
+          "definition": "{ label: string; low: number; value: number; high: number }"
+        },
+        {
+          "name": "MarimekkoChart",
+          "kind": "component",
+          "summary": "Marimekko: a largura da coluna é o tamanho do grupo, a altura é a parte de cada série.",
+          "props": [
+            {
+              "name": "columns",
+              "type": "MarimekkoColumn[]",
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": "Descrição do gráfico para leitor de tela."
+            },
+            {
+              "name": "series",
+              "type": "string[]",
+              "required": true,
+              "default": null,
+              "description": "Nomes das séries, de baixo para cima."
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "format",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "num",
+              "description": null
+            },
+            {
+              "name": "height",
+              "type": "number | undefined",
+              "required": false,
+              "default": "320",
+              "description": null
+            }
+          ],
+          "examplePage": "graficos-estimativas"
+        },
+        {
+          "name": "MarimekkoColumn",
+          "kind": "type",
+          "summary": null,
+          "definition": "{ label: string; values: number[] }"
+        },
+        {
+          "name": "TornadoChart",
+          "kind": "component",
+          "summary": "Análise de sensibilidade: quanto o resultado muda quando cada premissa varia, da que mais pesa para a que menos pesa.",
+          "props": [
+            {
+              "name": "base",
+              "type": "ChartReference",
+              "required": true,
+              "default": null,
+              "description": "Resultado com as premissas de hoje: o eixo do tornado."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": "Descrição do gráfico para leitor de tela."
+            },
+            {
+              "name": "rows",
+              "type": "TornadoRow[]",
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "format",
+              "type": "((n: number) => string) | undefined",
+              "required": false,
+              "default": "num",
+              "description": null
+            },
+            {
+              "name": "height",
+              "type": "number | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "highLabel",
+              "type": "string | undefined",
+              "required": false,
+              "default": "\"Premissa maior\"",
+              "description": null
+            },
+            {
+              "name": "lowLabel",
+              "type": "string | undefined",
+              "required": false,
+              "default": "\"Premissa menor\"",
+              "description": "Nome do cenário de baixa (\"Premissa 10 % menor\")."
+            }
+          ],
+          "examplePage": "graficos-estimativas"
+        },
+        {
+          "name": "TornadoRow",
+          "kind": "type",
+          "summary": null,
+          "definition": "{ label: string; low: number; high: number; }"
+        }
+      ],
+      "doc": "components/charts-estimates.md"
+    },
+    {
+      "name": "charts-plot",
+      "file": "src/components/charts-plot.tsx",
+      "summary": "AnnotatedPlot: curvas contínuas anotadas (função ou pontos, escala log, áreas, referências, notas com seta).",
+      "exports": [
+        {
+          "name": "AnnotatedPlot",
+          "kind": "component",
+          "summary": "Curvas anotadas: explica uma relação, não só mostra dados.",
+          "props": [
+            {
+              "name": "curves",
+              "type": "PlotCurve[]",
+              "required": true,
+              "default": null,
+              "description": "Até 6 curvas."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": "Descrição do gráfico para leitor de tela."
+            },
+            {
+              "name": "areas",
+              "type": "PlotArea[] | undefined",
+              "required": false,
+              "default": "[]",
+              "description": null
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "height",
+              "type": "number | undefined",
+              "required": false,
+              "default": "300",
+              "description": null
+            },
+            {
+              "name": "notes",
+              "type": "PlotNote[] | undefined",
+              "required": false,
+              "default": "[]",
+              "description": null
+            },
+            {
+              "name": "points",
+              "type": "PlotPoint[] | undefined",
+              "required": false,
+              "default": "[]",
+              "description": null
+            },
+            {
+              "name": "rules",
+              "type": "PlotRule[] | undefined",
+              "required": false,
+              "default": "[]",
+              "description": "Linhas de referência tracejadas."
+            },
+            {
+              "name": "x",
+              "type": "PlotAxis | undefined",
+              "required": false,
+              "default": "{}",
+              "description": null
+            },
+            {
+              "name": "y",
+              "type": "PlotAxis | undefined",
+              "required": false,
+              "default": "{}",
+              "description": null
+            }
+          ],
+          "examplePage": "graficos-estimativas"
+        },
+        {
+          "name": "PlotArea",
+          "kind": "type",
+          "summary": "Área sombreada: sob uma curva, entre duas curvas ou num polígono.",
+          "definition": "{ under?: string; between?: [string, string]; points?: [number, number][]; from?: number; to?: number; label?: string; tone?: PlotTone }"
+        },
+        {
+          "name": "PlotAxis",
+          "kind": "type",
+          "summary": null,
+          "definition": "{ label?: string; scale?: \"linear\" | \"log\"; min?: number; max?: number; ticks?: { at: number; label?: string }[]; format?: (n: number) => string; }"
+        },
+        {
+          "name": "PlotCurve",
+          "kind": "type",
+          "summary": null,
+          "definition": "{ key: string; label: string; fn?: (x: number) => number; points?: [x: number, y: number][]; smooth?: boolean; from?: number; to?: number; dashed?: boolean; tone?: PlotTone; }"
+        },
+        {
+          "name": "PlotNote",
+          "kind": "type",
+          "summary": "Texto no gráfico; `to` desenha uma seta até o ponto.",
+          "definition": "{ x: number; y: number; text: string; to?: [x: number, y: number]; tone?: PlotTone }"
+        },
+        {
+          "name": "PlotPoint",
+          "kind": "type",
+          "summary": null,
+          "definition": "{ x: number; y: number; label?: string; guides?: boolean; tone?: PlotTone }"
+        },
+        {
+          "name": "PlotRule",
+          "kind": "type",
+          "summary": "Linha de referência: informe `x` (vertical) ou `y` (horizontal).",
+          "definition": "{ x?: number; y?: number; label?: string; tone?: PlotTone }"
+        },
+        {
+          "name": "PlotTone",
+          "kind": "type",
+          "summary": null,
+          "definition": "\"ink\" | \"muted\" | \"ok\" | \"warn\" | \"bad\""
+        }
+      ],
+      "doc": "components/charts-plot.md"
+    },
+    {
       "name": "lib-geo-br",
       "file": "src/lib/geo-br.ts",
       "summary": "Contornos das 27 unidades da federação, prontos para SVG.",

@@ -95,6 +95,11 @@ export type { DiffFile, DiffLine, DiffWord } from "./lib/diff";
 export * from "./lib/scale";
 export * from "./components/charts-kit";
 export * from "./components/charts-analytics";
+// Distribuição, estimativa com incerteza, mercado e curvas anotadas
+export * from "./components/charts-distribution";
+export * from "./components/charts-estimates";
+export * from "./components/charts-plot";
+export type { ChartReference } from "./components/chart-stage";
 export * from "./lib/geo-br";
 export * from "./lib/geo-maps";
 export * from "./lib/geo-merge";
