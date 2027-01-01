@@ -51,6 +51,16 @@ Em código: `chartColor(i)` devolve `var(--color-chart-N)`; em TS fora do CSS, `
 | Por onde as pessoas passam até converter? | sankey com etapas e rastro | `SankeyChart` com `columnLabels`, `nodeLabels="above"`, `selected` |
 | Como duas medidas andaram juntas no tempo? (CAC × LTV) | dispersão conectada | `ConnectedScatter` |
 | Muitas séries (8–20) contra a própria base | horizon | `HorizonChart` + `HorizonLegend` |
+| Onde os resultados se concentram e qual a amplitude? | curva de densidade | `DensityChart` (1 a 3 grupos) |
+| Como a distribuição mudou a cada período? | cristas | `RidgelineChart` |
+| Os grupos têm a mesma forma? (dois picos, caudas) | violino | `ViolinPlot` (só quartis: `BoxPlot`) |
+| Quais itens puxam a média? | enxame | `SwarmPlot` |
+| Para onde vai e com que certeza? | projeção com faixa | `ForecastChart` |
+| O efeito é claro ou pode ser acaso? | intervalo | `IntervalChart` |
+| Que premissa mais mexe no resultado? | tornado | `TornadoChart` |
+| Como o preço oscilou em cada período? | velas | `CandlestickChart` |
+| Onde está o volume e do que ele é feito? | Marimekko | `MarimekkoChart` |
+| Como explicar uma relação ou teoria? (oferta e demanda, saturação, ótimo) | curvas anotadas | `AnnotatedPlot` |
 | Onde no Brasil? (por UF) | mapa coroplético + lista ordenada | `ChoroplethMap` + `RankedRegionList` |
 | Onde no mundo? (por país, com filtro de continente) | mapa coroplético + lista ordenada | `ChoroplethMap` com `loadWorldCountries()` + `RankedRegionList` |
 | Onde dentro de um estado? (por município) | mapa coroplético + lista ordenada | `ChoroplethMap` com `loadBrMunicipios(uf)` + `RankedRegionList` |
@@ -60,6 +70,8 @@ Em código: `chartColor(i)` devolve `var(--color-chart-N)`; em TS fora do CSS, `
 Peças compartilhadas em `charts-kit.tsx`: `ScaleLegend` (escala em degraus ou contínua, com hover que destaca a faixa), `ChartScrubber` (controle de tempo acessível, com tocar), `AxisBreak` e `useLinkedHighlight` (realce ligado entre gráfico e lista: hover/foco destaca, clique fixa, Esc solta).
 
 Também em `charts-advanced.tsx`: `ComboChart` (barras + linha no mesmo eixo), `ProportionBar` (barra 100 % com legenda) e `GanttChart` (cronograma). Todos no showcase em **Gráficos**.
+
+As formas de distribuição recebem os **valores brutos** (`groups={[{ label, values }]}`) e pedem pelo menos 20 por grupo; com menos, `SwarmPlot`. `AnnotatedPlot` é a exceção à regra 3: desenha os dois eixos, porque explica uma relação entre medidas contínuas. Curva não medida leva "Ilustrativo" na descrição do card.
 
 ## Regras
 

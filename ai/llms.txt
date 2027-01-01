@@ -1,6 +1,6 @@
 # @g4ai/ds
 
-> Design system G4 OS (React 18.2+/19 + Base UI + Tailwind v4): tokens semânticos com tema escuro e marcas, 530 componentes, gráficos SVG e 154 blocos de tela para CRM, ATS, ERP, financeiro e SaaS. Tudo em pt-BR.
+> Design system G4 OS (React 18.2+/19 + Base UI + Tailwind v4): tokens semânticos com tema escuro e marcas, 540 componentes, gráficos SVG e 154 blocos de tela para CRM, ATS, ERP, financeiro e SaaS. Tudo em pt-BR.
 
 Comece por [core.md](core.md). Regras completas em ../AGENTS.md.
 
@@ -81,6 +81,9 @@ Comece por [core.md](core.md). Regras completas em ../AGENTS.md.
 - [lib-scale](components/lib-scale.md): Escalas de cor para dados de intensidade (mapa de calor, coorte, mapa por UF, pivô, horizon).
 - [charts-kit](components/charts-kit.md): Peças compartilhadas pelos gráficos analíticos (coorte, mapa por UF, horizon, dispersão conectada, sankey, cascata): · ScaleLegend: legenda de escala em degraus ou contínua, com hover que destaca a faixa no gráfico · Cha
 - [charts-analytics](components/charts-analytics.md): Gráficos analíticos de série temporal: · ConnectedScatter: duas medidas ao longo do tempo (CAC × LTV, preço × volume).
+- [charts-distribution](components/charts-distribution.md): Distribuição a partir de valores brutos: DensityChart (curva), RidgelineChart (uma por período), ViolinPlot (forma por grupo), SwarmPlot (um ponto por item).
+- [charts-estimates](components/charts-estimates.md): Incerteza e mercado: ForecastChart (projeção com faixa), IntervalChart (margem de erro), TornadoChart (sensibilidade), CandlestickChart (velas), MarimekkoChart (tamanho × composição).
+- [charts-plot](components/charts-plot.md): AnnotatedPlot: curvas contínuas anotadas (função ou pontos, escala log, áreas, referências, notas com seta).
 - [lib-geo-br](components/lib-geo-br.md): Contornos das 27 unidades da federação, prontos para SVG.
 - [lib-geo-maps](components/lib-geo-maps.md): Mapas além das 27 UFs, carregados sob demanda (cada um vira um pedaço do bundle e só desce quando a tela pede): · loadWorldCountries(): os países do mundo (Equal Earth) e o recorte de cada continente · loadBrMunicipios(u
 - [lib-geo-merge](components/lib-geo-merge.md): Junta regiões de um mapa em grupos, sem as divisas internas: municípios em regiões de venda, UFs em "Sudeste", países em "Mercosul".
