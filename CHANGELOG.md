@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0
+
+### Minor Changes
+
+- b17b6e5: Dez gráficos novos. Distribuição: `DensityChart`, `RidgelineChart`, `ViolinPlot` e `SwarmPlot`, a partir dos valores brutos de cada grupo. Incerteza e mercado: `ForecastChart` (projeção com faixa), `IntervalChart` (margem de erro), `TornadoChart` (sensibilidade), `CandlestickChart` (velas) e `MarimekkoChart`. Explicação: `AnnotatedPlot`, curvas por função ou pontos com áreas, referências e notas com seta. Todos com tooltip por mouse, toque e setas, e tabela para leitor de tela.
+
 ## 0.16.2
 
 ### Patch Changes
